@@ -57,9 +57,12 @@ int main(int argc, char* argv[]) {
         checksum += value;
     }
     const std::chrono::duration<double> elapsed = stop - start;
+    const double operations = 2.0 * static_cast<double>(n) * n * n;
     std::cout << "Sequential matrix multiplication\n"
               << "Dimension: " << n << " x " << n << '\n'
-              << "Time: " << elapsed.count() << " seconds\n"
+              << "Execution time: " << elapsed.count() << " seconds\n"
+              << "Throughput: " << operations / elapsed.count() / 1e9 << " GFLOP/s\n"
+              << "Speedup vs sequential: 1.0x (baseline)\n"
               << "Checksum: " << checksum << '\n';
     return 0;
 }
